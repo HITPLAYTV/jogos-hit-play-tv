@@ -1,86 +1,129 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jogos Hit Play TV</title>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogos Hit Play TV</title>
 <style>
-body{font-family:Arial;margin:0;background:#f4f6f8}
-.carrossel{display:flex;gap:12px;overflow-x:auto;padding:14px}
-.card{background:#fff;border-radius:12px;padding:12px;min-width:170px;text-align:center}
-.card img{width:40px;height:40px;object-fit:contain}
-.layout{display:flex;gap:14px;padding:14px}
-aside{background:#fff;border-radius:12px;padding:14px;width:280px}
-aside img{width:34px;height:34px;object-fit:contain;vertical-align:middle}
-.camp{border:0;background:none;font-size:16px;cursor:pointer;text-align:left}
-main{flex:1}
-.aba{border:0;border-radius:10px;padding:10px 18px;font-weight:bold;cursor:pointer}
-.aba.ativa{background:#00a651;color:#fff}
-.jogo{background:#fff;border-radius:12px;padding:14px;margin-top:14px}
-.jogo img{width:40px;height:40px;object-fit:contain;vertical-align:middle}
-.canal{background:#d9f5e3;color:#007a3d;border-radius:8px;padding:4px 10px;font-weight:bold}
-.vazio{background:#fff;border-radius:12px;padding:14px;margin-top:14px}
-@media(max-width:700px){.layout{flex-direction:column}aside{width:auto}}
-</style></head>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+  body { background: #eef1f6; color: #12233f; }
+  header img { width: 100%; display: block; }
+  .faixa { background: #0B1E3A; color: #fff; padding: 10px 14px; font-weight: bold; }
+  .carrossel { display: flex; gap: 12px; overflow-x: auto; padding: 12px 14px; }
+  .resultado { background: #fff; border-radius: 12px; padding: 12px; min-width: 230px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .resultado img { width: 44px; height: 44px; object-fit: contain; vertical-align: middle; }
+  .placar { font-size: 20px; font-weight: bold; margin: 0 8px; }
+  .resultado p { margin-top: 8px; font-size: 14px; }
+  .layout { display: flex; gap: 14px; padding: 0 14px 20px; align-items: flex-start; }
+  aside { background: #fff; border-radius: 12px; padding: 14px; width: 250px; flex-shrink: 0; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  aside h2 { font-size: 15px; margin-bottom: 10px; }
+  .camp { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  .camp:hover, .camp.ativo { background: #e8f5e9; }
+  .camp img { width: 34px; height: 34px; object-fit: contain; }
+  main { flex: 1; min-width: 0; }
+  .abas { display: flex; gap: 8px; margin-bottom: 12px; }
+  .aba { border: 0; padding: 9px 18px; border-radius: 8px; background: #dfe5ee; font-weight: bold; cursor: pointer; }
+  .aba.ativa { background: #16a34a; color: #fff; }
+  .grupo { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .grupo h3 { display: flex; align-items: center; gap: 10px; font-size: 16px; margin-bottom: 10px; }
+  .grupo h3 img { width: 34px; height: 34px; object-fit: contain; }
+  .jogo { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #eef1f6; flex-wrap: wrap; }
+  .jogo .hora { font-weight: bold; width: 52px; }
+  .jogo img { width: 40px; height: 40px; object-fit: contain; }
+  .jogo .times { flex: 1; min-width: 160px; }
+  .canal { color: #16a34a; font-weight: bold; font-size: 14px; }
+  .vazio { background: #fff; border-radius: 12px; padding: 16px; }
+  footer { text-align: center; padding: 16px; font-size: 13px; color: #5b6b82; }
+  @media (max-width: 720px) {
+    .layout { flex-direction: column; }
+    aside { width: 100%; }
+    .camp { display: inline-flex; margin: 2px; }
+  }
+</style>
+</head>
 <body>
-<img src="cabecalho.png" style="width:100%;display:block">
-<h3 style="padding-left:14px">🔥 DESTAQUES - RESULTADOS</h3>
+<header><img src="cabecalho.png" alt="Hit Play TV Arena"></header>
+<div class="faixa">🔥 DESTAQUES - RESULTADOS</div>
 <div class="carrossel">
-<div class="card"><img src="logos-app/manchester-united.png"> 2 x 0 <img src="logos-app/sunderland.png"><p>Manchester United x Sunderland</p></div>
-<div class="card"><img src="logos-app/newcastle.png"> 2 x 2 <img src="logos-app/nottingham-forest.png"><p>Newcastle x Nottingham Forest</p></div>
-<div class="card"><img src="logos-app/fulham.png"> 1 x 2 <img src="logos-app/arsenal.png"><p>Fulham x Arsenal</p></div>
-<div class="card"><img src="logos-app/aston-villa.png"> 2 x 5 <img src="logos-app/liverpool.png"><p>Aston Villa x Liverpool</p></div>
+  <div class="resultado"><img src="logos-app/manchester-united.png" alt=""><span class="placar">2 x 0</span><img src="logos-app/sunderland.png" alt=""><p>Manchester United x Sunderland</p></div>
+  <div class="resultado"><img src="logos-app/newcastle.png" alt=""><span class="placar">2 x 2</span><img src="logos-app/nottingham-forest.png" alt=""><p>Newcastle x Nottingham Forest</p></div>
+  <div class="resultado"><img src="logos-app/fulham.png" alt=""><span class="placar">1 x 2</span><img src="logos-app/arsenal.png" alt=""><p>Fulham x Arsenal</p></div>
+  <div class="resultado"><img src="logos-app/aston-villa.png" alt=""><span class="placar">2 x 5</span><img src="logos-app/liverpool.png" alt=""><p>Aston Villa x Liverpool</p></div>
 </div>
 <div class="layout">
-<aside><b>PRINCIPAIS CAMPEONATOS</b>
-<p><button class="camp" data-camp="todos">⚽ Todos os jogos</button></p>
-<p><button class="camp" data-camp="brasileirao-a"><img src="logos-campeonatos/brasileirao-a.png"> Brasileirão Série A</button></p>
-<p><button class="camp" data-camp="brasileirao-b"><img src="logos-campeonatos/brasileirao-b.png"> Brasileirão Série B</button></p>
-<p><button class="camp" data-camp="alemao"><img src="logos-campeonatos/bundesliga.png"> Campeonato Alemão</button></p>
-<p><button class="camp" data-camp="carioca"><img src="logos-campeonatos/carioca.png"> Campeonato Carioca</button></p>
-<p><button class="camp" data-camp="espanhol"><img src="logos-campeonatos/laliga.png"> Campeonato Espanhol</button></p>
-<p><button class="camp" data-camp="ingles"><img src="logos-campeonatos/premier-league.png"> Campeonato Inglês</button></p>
-<p><button class="camp" data-camp="paulista"><img src="logos-campeonatos/paulista.png"> Campeonato Paulista</button></p>
-<p><button class="camp" data-camp="champions"><img src="logos-campeonatos/champions.png"> Champions League</button></p>
-<p><button class="camp" data-camp="copa-brasil"><img src="logos-campeonatos/copa-brasil.png"> Copa do Brasil</button></p>
-<p><button class="camp" data-camp="libertadores"><img src="logos-campeonatos/libertadores.png"> Copa Libertadores</button></p>
-<p><button class="camp" data-camp="europa"><img src="logos-campeonatos/europa-league.png"> Europa League</button></p>
-<p><button class="camp" data-camp="saudita"><img src="logos-campeonatos/saudita.png"> Campeonato Saudita</button></p>
-<p><button class="camp" data-camp="holandes"><img src="logos-campeonatos/holandes.png"> Campeonato Holandês</button></p>
-</aside>
-<main>
-<button class="aba" data-dia="ontem">ONTEM</button>
-<button class="aba ativa" data-dia="hoje">HOJE</button>
-<button class="aba" data-dia="amanha">AMANHÃ</button>
-<div class="vazio" data-dia="hoje"><b>Hoje não tem jogo dos campeonatos acompanhados.</b><p>Próximo: amanhã, Leeds x Everton às 17:00.</p></div>
-<div class="jogo" data-dia="amanha" data-camp="ingles" style="display:none"><b>Campeonato Inglês</b><h3>17:00 <img src="logos-app/leeds.png"> Leeds x Everton <img src="logos-app/everton.png"></h3><span class="canal">ESPN / Disney+</span></div>
-<div class="jogo" data-dia="ontem" data-camp="ingles" style="display:none"><b>Campeonato Inglês — encerrado</b><h3><img src="logos-app/manchester-united.png"> Manchester United 2 x 0 Sunderland <img src="logos-app/sunderland.png"></h3></div>
-<div class="jogo" data-dia="ontem" data-camp="ingles" style="display:none"><b>Campeonato Inglês — encerrado</b><h3><img src="logos-app/newcastle.png"> Newcastle 2 x 2 Nottingham Forest <img src="logos-app/nottingham-forest.png"></h3></div>
-<div class="jogo" data-dia="ontem" data-camp="ingles" style="display:none"><b>Campeonato Inglês — encerrado</b><h3><img src="logos-app/fulham.png"> Fulham 1 x 2 Arsenal <img src="logos-app/arsenal.png"></h3></div>
-<div class="jogo" data-dia="ontem" data-camp="ingles" style="display:none"><b>Campeonato Inglês — encerrado</b><h3><img src="logos-app/aston-villa.png"> Aston Villa 2 x 5 Liverpool <img src="logos-app/liverpool.png"></h3></div>
-</main>
+  <aside>
+    <h2>PRINCIPAIS CAMPEONATOS</h2>
+    <div class="camp ativo" data-camp="todos">⚽ Todos os jogos</div>
+    <div class="camp" data-camp="brasileirao-a"><img src="logos-campeonatos/brasileirao-a.png" alt="">Brasileirão Série A</div>
+    <div class="camp" data-camp="brasileirao-b"><img src="logos-campeonatos/brasileirao-b.png" alt="">Brasileirão Série B</div>
+    <div class="camp" data-camp="bundesliga"><img src="logos-campeonatos/bundesliga.png" alt="">Campeonato Alemão</div>
+    <div class="camp" data-camp="carioca"><img src="logos-campeonatos/carioca.png" alt="">Campeonato Carioca</div>
+    <div class="camp" data-camp="laliga"><img src="logos-campeonatos/laliga.png" alt="">Campeonato Espanhol</div>
+    <div class="camp" data-camp="premier-league"><img src="logos-campeonatos/premier-league.png" alt="">Campeonato Inglês</div>
+    <div class="camp" data-camp="paulista"><img src="logos-campeonatos/paulista.png" alt="">Campeonato Paulista</div>
+    <div class="camp" data-camp="champions"><img src="logos-campeonatos/champions.png" alt="">Champions League</div>
+    <div class="camp" data-camp="copa-brasil"><img src="logos-campeonatos/copa-brasil.png" alt="">Copa do Brasil</div>
+    <div class="camp" data-camp="libertadores"><img src="logos-campeonatos/libertadores.png" alt="">Copa Libertadores</div>
+    <div class="camp" data-camp="europa-league"><img src="logos-campeonatos/europa-league.png" alt="">Europa League</div>
+    <div class="camp" data-camp="saudita"><img src="logos-campeonatos/saudita.png" alt="">Campeonato Saudita</div>
+    <div class="camp" data-camp="holandes"><img src="logos-campeonatos/holandes.png" alt="">Campeonato Holandês</div>
+  </aside>
+  <main>
+    <div class="abas">
+      <button class="aba" data-dia="ontem">ONTEM</button>
+      <button class="aba ativa" data-dia="hoje">HOJE</button>
+      <button class="aba" data-dia="amanha">AMANHÃ</button>
+    </div>
+    <div id="lista"></div>
+  </main>
 </div>
+<footer>Jogos Hit Play TV — horários de Brasília. Assista aqui, assine já!</footer>
 <script>
-var diaAtual = 'hoje';
-var campAtual = 'todos';
-function atualizar(){
-  document.querySelectorAll('.jogo,.vazio').forEach(function(item){
-    var diaOk = item.dataset.dia === diaAtual;
-    var campOk = !item.dataset.camp || campAtual === 'todos' || item.dataset.camp === campAtual;
-    item.style.display = (diaOk && campOk) ? 'block' : 'none';
-  });
+const JOGOS = [
+  // ONTEM - 30/12
+  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"Encerrado", casa:"Manchester United", casaLogo:"manchester-united", fora:"Sunderland", foraLogo:"sunderland", placar:"2 x 0", canal:""},
+  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"Encerrado", casa:"Newcastle", casaLogo:"newcastle", fora:"Nottingham Forest", foraLogo:"nottingham-forest", placar:"2 x 2", canal:""},
+  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"Encerrado", casa:"Fulham", casaLogo:"fulham", fora:"Arsenal", foraLogo:"arsenal", placar:"1 x 2", canal:""},
+  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"Encerrado", casa:"Aston Villa", casaLogo:"aston-villa", fora:"Liverpool", foraLogo:"liverpool", placar:"2 x 5", canal:""},
+  // HOJE - 31/12
+  {dia:"hoje", camp:"saudita", campNome:"Campeonato Saudita", hora:"10:10", casa:"Al-Ettifaq", casaLogo:"al-ettifaq", fora:"Al-Fayha", foraLogo:"al-fayha", placar:"", canal:"Canal GOAT"},
+  {dia:"hoje", camp:"saudita", campNome:"Campeonato Saudita", hora:"12:10", casa:"Al-Kholood", casaLogo:"al-kholood", fora:"Al-Hazem", foraLogo:"al-hazem", placar:"", canal:""},
+  {dia:"hoje", camp:"saudita", campNome:"Campeonato Saudita", hora:"14:00", casa:"Al-Ittihad", casaLogo:"al-ittihad", fora:"Al-Taawoun", foraLogo:"al-taawoun", placar:"", canal:"SPORTV / Canal GOAT"},
+  // AMANHÃ - 01/01
+  {dia:"amanha", camp:"saudita", campNome:"Campeonato Saudita", hora:"09:50", casa:"Abha", casaLogo:"abha", fora:"Al-Fateh", foraLogo:"al-fateh", placar:"", canal:""},
+  {dia:"amanha", camp:"saudita", campNome:"Campeonato Saudita", hora:"11:00", casa:"NEOM", casaLogo:"neom", fora:"Al-Ahli", foraLogo:"al-ahli", placar:"", canal:"Canal GOAT"},
+  {dia:"amanha", camp:"saudita", campNome:"Campeonato Saudita", hora:"13:30", casa:"Al-Nassr", casaLogo:"al-nassr", fora:"Al-Hilal", foraLogo:"al-hilal", placar:"", canal:""},
+  {dia:"amanha", camp:"premier-league", campNome:"Campeonato Inglês", hora:"17:00", casa:"Leeds United", casaLogo:"leeds", fora:"Everton", foraLogo:"everton", placar:"", canal:"ESPN / Disney+"}
+];
+let diaAtual = "hoje", campAtual = "todos";
+function desenhar() {
+  const lista = document.getElementById("lista");
+  const jogos = JOGOS.filter(j => j.dia === diaAtual && (campAtual === "todos" || j.camp === campAtual));
+  if (!jogos.length) { lista.innerHTML = '<div class="vazio">Nenhum jogo desse campeonato nesse dia.</div>'; return; }
+  const grupos = {};
+  jogos.forEach(j => { (grupos[j.camp] = grupos[j.camp] || []).push(j); });
+  lista.innerHTML = Object.values(grupos).map(g => `
+    <div class="grupo">
+      <h3><img src="logos-campeonatos/${g[0].camp}.png" alt="">${g[0].campNome}</h3>
+      ${g.map(j => `
+        <div class="jogo">
+          <span class="hora">${j.placar ? j.placar : j.hora}</span>
+          <img src="logos-app/${j.casaLogo}.png" alt="">
+          <span class="times">${j.casa} x ${j.fora}</span>
+          <img src="logos-app/${j.foraLogo}.png" alt="">
+          ${j.canal ? `<span class="canal">📺 ${j.canal}</span>` : ""}
+        </div>`).join("")}
+    </div>`).join("");
 }
-document.querySelectorAll('.aba').forEach(function(aba){
-  aba.onclick = function(){
-    document.querySelectorAll('.aba').forEach(function(a){a.classList.remove('ativa')});
-    aba.classList.add('ativa');
-    diaAtual = aba.dataset.dia;
-    atualizar();
-  };
+document.querySelectorAll(".aba").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".aba").forEach(x => x.classList.remove("ativa"));
+  b.classList.add("ativa"); diaAtual = b.dataset.dia; desenhar();
 });
-document.querySelectorAll('.camp').forEach(function(botao){
-  botao.onclick = function(){
-    campAtual = botao.dataset.camp;
-    atualizar();
-  };
+document.querySelectorAll(".camp").forEach(c => c.onclick = () => {
+  document.querySelectorAll(".camp").forEach(x => x.classList.remove("ativo"));
+  c.classList.add("ativo"); campAtual = c.dataset.camp; desenhar();
 });
-atualizar();
+desenhar();
 </script>
-</body></html>
+</body>
+</html>
