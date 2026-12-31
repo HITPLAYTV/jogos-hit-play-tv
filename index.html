@@ -95,6 +95,50 @@ const JOGOS = [
   {dia:"amanha", camp:"saudita", campNome:"Campeonato Saudita", hora:"13:30", casa:"Al-Nassr", casaLogo:"al-nassr", fora:"Al-Hilal", foraLogo:"al-hilal", placar:"", canal:""},
   {dia:"amanha", camp:"premier-league", campNome:"Campeonato Inglês", hora:"17:00", casa:"Leeds United", casaLogo:"leeds", fora:"Everton", foraLogo:"everton", placar:"", canal:"ESPN / Disney+"}
 ];
+// ===== PLACAR AO VIVO (fonte pública ESPN, sem chave) =====
+const LIGAS = {
+  "premier-league": "eng.1", "laliga": "esp.1", "bundesliga": "ger.1",
+  "holandes": "ned.1", "brasileirao-a": "bra.1", "brasileirao-b": "bra.2",
+  "champions": "uefa.champions", "europa-league": "uefa.europa",
+  "libertadores": "conmebol.libertadores", "saudita": "ksa.1"
+};
+function normalizar(s) {
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+}
+function dataESPN(deslocamento) {
+  const d = new Date(); d.setDate(d.getDate() + deslocamento);
+  return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+}
+async function buscarPlacares() {
+  const dias = { ontem: -1, hoje: 0, amanha: 1 };
+  for (const [dia, desl] of Object.entries(dias)) {
+    const camps = [...new Set(JOGOS.filter(j => j.dia === dia).map(j => j.camp))];
+    for (const camp of camps) {
+      const liga = LIGAS[camp]; if (!liga) continue;
+      try {
+        const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${liga}/scoreboard?dates=${dataESPN(desl)}`);
+        const dados = await r.json();
+        (dados.events || []).forEach(ev => {
+          const comp = ev.competitions[0];
+          const casa = comp.competitors.find(t => t.homeAway === "home") || comp.competitors[0];
+          const fora = comp.competitors.find(t => t.homeAway === "away") || comp.competitors[1];
+          const jogo = JOGOS.find(j => j.dia === dia && j.camp === camp &&
+            normalizar(casa.team.displayName).includes(normalizar(j.casa).split(" ").pop()) &&
+            normalizar(fora.team.displayName).includes(normalizar(j.fora).split(" ").pop()));
+          if (!jogo) return;
+          const st = ev.status.type;
+          if (st.state === "in" || st.state === "post") {
+            jogo.placar = `${casa.score} x ${fora.score}`;
+            jogo.status = st.state === "in" ? "🔴 " + ev.status.displayClock : "Encerrado";
+          }
+        });
+      } catch (e) { /* sem internet/fonte fora: mantém horário */ }
+    }
+  }
+  desenhar();
+}
+
 let diaAtual = "hoje", campAtual = "todos";
 function desenhar() {
   const lista = document.getElementById("lista");
@@ -107,7 +151,7 @@ function desenhar() {
       <h3><img src="logos-campeonatos/${g[0].camp}.png" alt="">${g[0].campNome}</h3>
       ${g.map(j => `
         <div class="jogo">
-          <span class="hora">${j.placar ? j.placar : j.hora}</span>
+          <span class="hora">${j.placar ? j.placar : j.hora}${j.status ? `<br><small>${j.status}</small>` : ""}</span>
           <img src="logos-app/${j.casaLogo}.png" alt="">
           <span class="times">${j.casa} x ${j.fora}</span>
           <img src="logos-app/${j.foraLogo}.png" alt="">
@@ -124,6 +168,8 @@ document.querySelectorAll(".camp").forEach(c => c.onclick = () => {
   c.classList.add("ativo"); campAtual = c.dataset.camp; desenhar();
 });
 desenhar();
+buscarPlacares();
+setInterval(buscarPlacares, 60000); // atualiza o placar a cada 1 minuto
 </script>
 </body>
 </html>
