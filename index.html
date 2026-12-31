@@ -44,12 +44,7 @@
 <body>
 <header><img src="cabecalho.png" alt="Hit Play TV Arena"></header>
 <div class="faixa">🔥 DESTAQUES - RESULTADOS</div>
-<div class="carrossel">
-  <div class="resultado"><img src="logos-app/manchester-united.png" alt=""><span class="placar">2 x 0</span><img src="logos-app/sunderland.png" alt=""><p>Manchester United x Sunderland</p></div>
-  <div class="resultado"><img src="logos-app/newcastle.png" alt=""><span class="placar">2 x 2</span><img src="logos-app/nottingham-forest.png" alt=""><p>Newcastle x Nottingham Forest</p></div>
-  <div class="resultado"><img src="logos-app/fulham.png" alt=""><span class="placar">1 x 2</span><img src="logos-app/arsenal.png" alt=""><p>Fulham x Arsenal</p></div>
-  <div class="resultado"><img src="logos-app/aston-villa.png" alt=""><span class="placar">2 x 5</span><img src="logos-app/liverpool.png" alt=""><p>Aston Villa x Liverpool</p></div>
-</div>
+<div class="carrossel" id="carrossel"></div>
 <div class="layout">
   <aside>
     <h2>PRINCIPAIS CAMPEONATOS</h2>
@@ -81,10 +76,10 @@
 <script>
 const JOGOS = [
   // ONTEM - 30/12
-  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"Encerrado", casa:"Manchester United", casaLogo:"manchester-united", fora:"Sunderland", foraLogo:"sunderland", placar:"2 x 0", canal:""},
-  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"Encerrado", casa:"Newcastle", casaLogo:"newcastle", fora:"Nottingham Forest", foraLogo:"nottingham-forest", placar:"2 x 2", canal:""},
-  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"Encerrado", casa:"Fulham", casaLogo:"fulham", fora:"Arsenal", foraLogo:"arsenal", placar:"1 x 2", canal:""},
-  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"Encerrado", casa:"Aston Villa", casaLogo:"aston-villa", fora:"Liverpool", foraLogo:"liverpool", placar:"2 x 5", canal:""},
+  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"", status:"Encerrado", casa:"Manchester United", casaLogo:"manchester-united", fora:"Sunderland", foraLogo:"sunderland", placar:"2 x 0", canal:""},
+  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"", status:"Encerrado", casa:"Newcastle", casaLogo:"newcastle", fora:"Nottingham Forest", foraLogo:"nottingham-forest", placar:"2 x 2", canal:""},
+  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"", status:"Encerrado", casa:"Fulham", casaLogo:"fulham", fora:"Arsenal", foraLogo:"arsenal", placar:"1 x 2", canal:""},
+  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"", status:"Encerrado", casa:"Aston Villa", casaLogo:"aston-villa", fora:"Liverpool", foraLogo:"liverpool", placar:"2 x 5", canal:""},
   // HOJE - 31/12
   {dia:"hoje", camp:"saudita", campNome:"Campeonato Saudita", hora:"10:10", casa:"Al-Ettifaq", casaLogo:"al-ettifaq", fora:"Al-Fayha", foraLogo:"al-fayha", placar:"", canal:"Canal GOAT"},
   {dia:"hoje", camp:"saudita", campNome:"Campeonato Saudita", hora:"12:10", casa:"Al-Kholood", casaLogo:"al-kholood", fora:"Al-Hazem", foraLogo:"al-hazem", placar:"", canal:""},
@@ -139,10 +134,26 @@ async function buscarPlacares() {
   desenhar();
 }
 
+// Destaques: últimos 6 jogos encerrados (ontem + hoje), sempre trocando
+function desenharDestaques() {
+  const ordem = { ontem: 0, hoje: 1 };
+  const encerrados = JOGOS
+    .filter(j => (j.dia === "ontem" || j.dia === "hoje") && j.placar && j.status === "Encerrado")
+    .sort((a, b) => ordem[a.dia] - ordem[b.dia]);
+  const ultimos = encerrados.slice(-6).reverse();
+  document.getElementById("carrossel").innerHTML = ultimos.map(j => `
+    <div class="resultado">
+      <img src="logos-app/${j.casaLogo}.png" alt=""><span class="placar">${j.placar}</span><img src="logos-app/${j.foraLogo}.png" alt="">
+      <p>${j.casa} x ${j.fora}</p>
+    </div>`).join("");
+}
+
 let diaAtual = "hoje", campAtual = "todos";
 function desenhar() {
   const lista = document.getElementById("lista");
-  const jogos = JOGOS.filter(j => j.dia === diaAtual && (campAtual === "todos" || j.camp === campAtual));
+  desenharDestaques();
+  // Jogo encerrado sai da lista do dia (vai pros Destaques); ao vivo e próximos ficam
+  const jogos = JOGOS.filter(j => j.dia === diaAtual && (campAtual === "todos" || j.camp === campAtual) && j.status !== "Encerrado");
   if (!jogos.length) { lista.innerHTML = '<div class="vazio">Nenhum jogo desse campeonato nesse dia.</div>'; return; }
   const grupos = {};
   jogos.forEach(j => { (grupos[j.camp] = grupos[j.camp] || []).push(j); });
