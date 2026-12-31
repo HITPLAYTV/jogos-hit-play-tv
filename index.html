@@ -9,7 +9,7 @@
 <meta property="og:description" content="Jogos de hoje, placar ao vivo e resultados dos principais campeonatos.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jogos-hit-play-tv.vercel.app/">
-<link rel="icon" href="favicon-mascote-redondo.ico">
+<link rel="icon" href="favicon-play-redondo.ico">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
   body { background: #eef1f6; color: #12233f; }
@@ -193,7 +193,7 @@ setInterval(buscarJogos, 60000); // atualiza jogos e placar a cada 1 minuto
 <meta property="og:description" content="Jogos de hoje, placar ao vivo e resultados dos principais campeonatos.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jogos-hit-play-tv.vercel.app/">
-<link rel="icon" href="favicon-mascote-redondo.ico">
+<link rel="icon" href="favicon-play-redondo.ico">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
   body { background: #eef1f6; color: #12233f; }
@@ -377,191 +377,7 @@ setInterval(buscarJogos, 60000); // atualiza jogos e placar a cada 1 minuto
 <meta property="og:description" content="Jogos de hoje, placar ao vivo e resultados dos principais campeonatos.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jogos-hit-play-tv.vercel.app/">
-<link rel="icon" href="favicon-mascote-redondo.ico">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
-  body { background: #eef1f6; color: #12233f; }
-  header img { width: 100%; display: block; }
-  .faixa { background: #0B1E3A; color: #fff; padding: 10px 14px; font-weight: bold; }
-  .carrossel { display: flex; gap: 12px; overflow-x: auto; padding: 12px 14px; }
-  .resultado { background: #fff; border-radius: 12px; padding: 12px; min-width: 230px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-  .resultado img { width: 44px; height: 44px; object-fit: contain; vertical-align: middle; }
-  .placar { font-size: 20px; font-weight: bold; margin: 0 8px; }
-  .resultado p { margin-top: 8px; font-size: 14px; }
-  .layout { display: flex; gap: 14px; padding: 0 14px 20px; align-items: flex-start; }
-  aside { background: #fff; border-radius: 12px; padding: 14px; width: 250px; flex-shrink: 0; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-  aside h2 { font-size: 15px; margin-bottom: 10px; }
-  .camp { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 8px; cursor: pointer; font-size: 14px; }
-  .camp:hover, .camp.ativo { background: #e8f5e9; }
-  .camp img { width: 34px; height: 34px; object-fit: contain; }
-  main { flex: 1; min-width: 0; }
-  .abas { display: flex; gap: 8px; margin-bottom: 12px; }
-  .aba { border: 0; padding: 9px 18px; border-radius: 8px; background: #dfe5ee; font-weight: bold; cursor: pointer; }
-  .aba.ativa { background: #16a34a; color: #fff; }
-  .grupo { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-  .grupo h3 { display: flex; align-items: center; gap: 10px; font-size: 16px; margin-bottom: 10px; }
-  .grupo h3 img { width: 34px; height: 34px; object-fit: contain; }
-  .jogo { display: flex; align-items: center; gap: 14px; padding: 12px 4px; border-top: 1px solid #eef1f6; }
-  .jogo .hora { font-weight: bold; width: 58px; text-align: center; flex-shrink: 0; }
-  .jogo .hora small { display: block; font-weight: normal; color: #5b6b82; }
-  .jogo .linhas { flex: 1; min-width: 0; }
-  .jogo .linha { display: flex; align-items: center; gap: 10px; padding: 3px 0; font-size: 16px; }
-  .jogo .linha img { width: 30px; height: 30px; object-fit: contain; flex-shrink: 0; }
-  .jogo .linha .nome { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .jogo .linha .gols { font-weight: bold; width: 34px; text-align: center; flex-shrink: 0; }
-  .vazio { background: #fff; border-radius: 12px; padding: 16px; }
-  footer { text-align: center; padding: 16px; font-size: 13px; color: #5b6b82; }
-  @media (max-width: 720px) {
-    .layout { flex-direction: column; }
-    aside { width: 100%; }
-    .camp { display: inline-flex; margin: 2px; }
-  }
-</style>
-</head>
-<body>
-<header><img src="cabecalho.png" alt="Hit Play TV Arena"></header>
-<div class="faixa">🔥 DESTAQUES - RESULTADOS</div>
-<div class="carrossel" id="carrossel"></div>
-<div class="layout">
-  <aside>
-    <h2>PRINCIPAIS CAMPEONATOS</h2>
-    <div class="camp ativo" data-camp="todos">⚽ Todos os jogos</div>
-    <div class="camp" data-camp="brasileirao-a"><img src="logos-campeonatos/brasileirao-a.png" alt="">Brasileirão Série A</div>
-    <div class="camp" data-camp="brasileirao-b"><img src="logos-campeonatos/brasileirao-b.png" alt="">Brasileirão Série B</div>
-    <div class="camp" data-camp="bundesliga"><img src="logos-campeonatos/bundesliga.png" alt="">Campeonato Alemão</div>
-    <div class="camp" data-camp="carioca"><img src="logos-campeonatos/carioca.png" alt="">Campeonato Carioca</div>
-    <div class="camp" data-camp="laliga"><img src="logos-campeonatos/laliga.png" alt="">Campeonato Espanhol</div>
-    <div class="camp" data-camp="premier-league"><img src="logos-campeonatos/premier-league.png" alt="">Campeonato Inglês</div>
-    <div class="camp" data-camp="paulista"><img src="logos-campeonatos/paulista.png" alt="">Campeonato Paulista</div>
-    <div class="camp" data-camp="champions"><img src="logos-campeonatos/champions.png" alt="">Champions League</div>
-    <div class="camp" data-camp="copa-brasil"><img src="logos-campeonatos/copa-brasil.png" alt="">Copa do Brasil</div>
-    <div class="camp" data-camp="libertadores"><img src="logos-campeonatos/libertadores.png" alt="">Copa Libertadores</div>
-    <div class="camp" data-camp="europa-league"><img src="logos-campeonatos/europa-league.png" alt="">Europa League</div>
-    <div class="camp" data-camp="saudita"><img src="logos-campeonatos/saudita.png" alt="">Campeonato Saudita</div>
-    <div class="camp" data-camp="holandes"><img src="logos-campeonatos/holandes.png" alt="">Campeonato Holandês</div>
-  </aside>
-  <main>
-    <div class="abas">
-      <button class="aba" data-dia="ontem">ONTEM</button>
-      <button class="aba ativa" data-dia="hoje">HOJE</button>
-      <button class="aba" data-dia="amanha">AMANHÃ</button>
-    </div>
-    <div id="lista"><div class="vazio">Carregando jogos...</div></div>
-  </main>
-</div>
-<footer>Jogos Hit Play TV — horários de Brasília. Assista aqui, assine já!</footer>
-<script>
-// ===== JOGOS AUTOMÁTICOS (fonte pública ESPN, sem chave) =====
-// O site busca sozinho os jogos de ontem, hoje e amanhã dos campeonatos
-// do menu, com escudo, horário de Brasília e placar ao vivo.
-const CAMPEONATOS = [
-  { id: "brasileirao-a", nome: "Brasileirão Série A", liga: "bra.1" },
-  { id: "brasileirao-b", nome: "Brasileirão Série B", liga: "bra.2" },
-  { id: "bundesliga", nome: "Campeonato Alemão", liga: "ger.1" },
-  { id: "laliga", nome: "Campeonato Espanhol", liga: "esp.1" },
-  { id: "premier-league", nome: "Campeonato Inglês", liga: "eng.1" },
-  { id: "champions", nome: "Champions League", liga: "uefa.champions" },
-  { id: "libertadores", nome: "Copa Libertadores", liga: "conmebol.libertadores" },
-  { id: "europa-league", nome: "Europa League", liga: "uefa.europa" },
-  { id: "saudita", nome: "Campeonato Saudita", liga: "ksa.1" },
-  { id: "holandes", nome: "Campeonato Holandês", liga: "ned.1" }
-];
-let JOGOS = [];
-let diaAtual = "hoje", campAtual = "todos";
-
-function dataESPN(deslocamento) {
-  const d = new Date(); d.setDate(d.getDate() + deslocamento);
-  return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
-}
-async function buscarJogos() {
-  const dias = { ontem: -1, hoje: 0, amanha: 1 };
-  const novos = [];
-  for (const [dia, desl] of Object.entries(dias)) {
-    for (const camp of CAMPEONATOS) {
-      try {
-        const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${camp.liga}/scoreboard?dates=${dataESPN(desl)}`);
-        const dados = await r.json();
-        (dados.events || []).forEach(ev => {
-          const comp = ev.competitions[0];
-          const casa = comp.competitors.find(t => t.homeAway === "home") || comp.competitors[0];
-          const fora = comp.competitors.find(t => t.homeAway === "away") || comp.competitors[1];
-          const st = ev.status.type;
-          const inicio = new Date(ev.date);
-          novos.push({
-            dia, camp: camp.id, campNome: camp.nome, inicio,
-            hora: inicio.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" }),
-            casa: casa.team.displayName, casaLogo: casa.team.logo || "",
-            fora: fora.team.displayName, foraLogo: fora.team.logo || "",
-            placar: (st.state === "in" || st.state === "post") ? `${casa.score} x ${fora.score}` : "",
-            golsCasa: (st.state === "in" || st.state === "post") ? casa.score : "",
-            golsFora: (st.state === "in" || st.state === "post") ? fora.score : "",
-            status: st.state === "in" ? "🔴 " + ev.status.displayClock : (st.state === "post" ? "FIM" : "")
-          });
-        });
-      } catch (e) { /* fonte fora do ar: ignora esse campeonato */ }
-    }
-  }
-  novos.sort((a, b) => a.inicio - b.inicio);
-  JOGOS = novos;
-  desenhar();
-}
-// Destaques: últimos 6 jogos encerrados (ontem + hoje), sempre trocando
-function desenharDestaques() {
-  const ultimos = JOGOS
-    .filter(j => (j.dia === "ontem" || j.dia === "hoje") && j.status === "FIM")
-    .slice(-6).reverse();
-  document.getElementById("carrossel").innerHTML = ultimos.length ? ultimos.map(j => `
-    <div class="resultado">
-      <img src="${j.casaLogo}" alt=""><span class="placar">${j.placar}</span><img src="${j.foraLogo}" alt="">
-      <p>${j.casa} x ${j.fora}</p>
-    </div>`).join("") : '<div class="resultado"><p>Sem resultados ainda.</p></div>';
-}
-function desenhar() {
-  desenharDestaques();
-  const lista = document.getElementById("lista");
-  // Jogo encerrado sai da lista do dia (vai pros Destaques); ao vivo e próximos ficam
-  const jogos = JOGOS.filter(j => j.dia === diaAtual && (campAtual === "todos" || j.camp === campAtual) && j.status !== "FIM");
-  if (!jogos.length) { lista.innerHTML = '<div class="vazio">Nenhum jogo desse campeonato nesse dia.</div>'; return; }
-  const grupos = {};
-  jogos.forEach(j => { (grupos[j.camp] = grupos[j.camp] || []).push(j); });
-  lista.innerHTML = Object.values(grupos).map(g => `
-    <div class="grupo">
-      <h3><img src="logos-campeonatos/${g[0].camp}.png" alt="">${g[0].campNome}</h3>
-      ${g.map(j => `
-        <div class="jogo">
-          <span class="hora">${j.hora}${j.status ? `<small>${j.status}</small>` : ""}</span>
-          <span class="linhas">
-            <span class="linha"><img src="${j.casaLogo}" alt=""><span class="nome">${j.casa}</span><span class="gols">${j.golsCasa}</span></span>
-            <span class="linha"><img src="${j.foraLogo}" alt=""><span class="nome">${j.fora}</span><span class="gols">${j.golsFora}</span></span>
-          </span>
-        </div>`).join("")}
-    </div>`).join("");
-}
-document.querySelectorAll(".aba").forEach(b => b.onclick = () => {
-  document.querySelectorAll(".aba").forEach(x => x.classList.remove("ativa"));
-  b.classList.add("ativa"); diaAtual = b.dataset.dia; desenhar();
-});
-document.querySelectorAll(".camp").forEach(c => c.onclick = () => {
-  document.querySelectorAll(".camp").forEach(x => x.classList.remove("ativo"));
-  c.classList.add("ativo"); campAtual = c.dataset.camp; desenhar();
-});
-buscarJogos();
-setInterval(buscarJogos, 60000); // atualiza jogos e placar a cada 1 minuto
-</script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jogos Hit Play TV — jogos de hoje, placar ao vivo e resultados</title>
-<meta name="description" content="Jogos Hit Play TV: veja os jogos de hoje, ontem e amanhã, placar ao vivo e resultados dos principais campeonatos — Brasileirão, Inglês, Espanhol, Alemão, Saudita, Champions League e mais.">
-<meta property="og:title" content="Jogos Hit Play TV">
-<meta property="og:description" content="Jogos de hoje, placar ao vivo e resultados dos principais campeonatos.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://jogos-hit-play-tv.vercel.app/">
-<link rel="icon" href="favicon-mascote-redondo.ico">
+<link rel="icon" href="favicon-play-redondo.ico">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
   body { background: #eef1f6; color: #12233f; }
