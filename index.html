@@ -28,10 +28,9 @@
   .grupo h3 { display: flex; align-items: center; gap: 10px; font-size: 16px; margin-bottom: 10px; }
   .grupo h3 img { width: 34px; height: 34px; object-fit: contain; }
   .jogo { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #eef1f6; flex-wrap: wrap; }
-  .jogo .hora { font-weight: bold; width: 52px; }
+  .jogo .hora { font-weight: bold; width: 64px; text-align: center; }
   .jogo img { width: 40px; height: 40px; object-fit: contain; }
   .jogo .times { flex: 1; min-width: 160px; }
-  .canal { color: #16a34a; font-weight: bold; font-size: 14px; }
   .vazio { background: #fff; border-radius: 12px; padding: 16px; }
   footer { text-align: center; padding: 16px; font-size: 13px; color: #5b6b82; }
   @media (max-width: 720px) {
@@ -69,89 +68,77 @@
       <button class="aba ativa" data-dia="hoje">HOJE</button>
       <button class="aba" data-dia="amanha">AMANHÃ</button>
     </div>
-    <div id="lista"></div>
+    <div id="lista"><div class="vazio">Carregando jogos...</div></div>
   </main>
 </div>
 <footer>Jogos Hit Play TV — horários de Brasília. Assista aqui, assine já!</footer>
 <script>
-const JOGOS = [
-  // ONTEM - 30/12
-  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"", status:"Encerrado", casa:"Manchester United", casaLogo:"manchester-united", fora:"Sunderland", foraLogo:"sunderland", placar:"2 x 0", canal:""},
-  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"", status:"Encerrado", casa:"Newcastle", casaLogo:"newcastle", fora:"Nottingham Forest", foraLogo:"nottingham-forest", placar:"2 x 2", canal:""},
-  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"", status:"Encerrado", casa:"Fulham", casaLogo:"fulham", fora:"Arsenal", foraLogo:"arsenal", placar:"1 x 2", canal:""},
-  {dia:"ontem", camp:"premier-league", campNome:"Campeonato Inglês", hora:"", status:"Encerrado", casa:"Aston Villa", casaLogo:"aston-villa", fora:"Liverpool", foraLogo:"liverpool", placar:"2 x 5", canal:""},
-  // HOJE - 31/12
-  {dia:"hoje", camp:"saudita", campNome:"Campeonato Saudita", hora:"10:10", casa:"Al-Ettifaq", casaLogo:"al-ettifaq", fora:"Al-Fayha", foraLogo:"al-fayha", placar:"", canal:"Canal GOAT"},
-  {dia:"hoje", camp:"saudita", campNome:"Campeonato Saudita", hora:"12:10", casa:"Al-Kholood", casaLogo:"al-kholood", fora:"Al-Hazem", foraLogo:"al-hazem", placar:"", canal:""},
-  {dia:"hoje", camp:"saudita", campNome:"Campeonato Saudita", hora:"14:00", casa:"Al-Ittihad", casaLogo:"al-ittihad", fora:"Al-Taawoun", foraLogo:"al-taawoun", placar:"", canal:"SPORTV / Canal GOAT"},
-  // AMANHÃ - 01/01
-  {dia:"amanha", camp:"saudita", campNome:"Campeonato Saudita", hora:"09:50", casa:"Abha", casaLogo:"abha", fora:"Al-Fateh", foraLogo:"al-fateh", placar:"", canal:""},
-  {dia:"amanha", camp:"saudita", campNome:"Campeonato Saudita", hora:"11:00", casa:"NEOM", casaLogo:"neom", fora:"Al-Ahli", foraLogo:"al-ahli", placar:"", canal:"Canal GOAT"},
-  {dia:"amanha", camp:"saudita", campNome:"Campeonato Saudita", hora:"13:30", casa:"Al-Nassr", casaLogo:"al-nassr", fora:"Al-Hilal", foraLogo:"al-hilal", placar:"", canal:""},
-  {dia:"amanha", camp:"premier-league", campNome:"Campeonato Inglês", hora:"17:00", casa:"Leeds United", casaLogo:"leeds", fora:"Everton", foraLogo:"everton", placar:"", canal:"ESPN / Disney+"}
+// ===== JOGOS AUTOMÁTICOS (fonte pública ESPN, sem chave) =====
+// O site busca sozinho os jogos de ontem, hoje e amanhã dos campeonatos
+// do menu, com escudo, horário de Brasília e placar ao vivo.
+const CAMPEONATOS = [
+  { id: "brasileirao-a", nome: "Brasileirão Série A", liga: "bra.1" },
+  { id: "brasileirao-b", nome: "Brasileirão Série B", liga: "bra.2" },
+  { id: "bundesliga", nome: "Campeonato Alemão", liga: "ger.1" },
+  { id: "laliga", nome: "Campeonato Espanhol", liga: "esp.1" },
+  { id: "premier-league", nome: "Campeonato Inglês", liga: "eng.1" },
+  { id: "champions", nome: "Champions League", liga: "uefa.champions" },
+  { id: "libertadores", nome: "Copa Libertadores", liga: "conmebol.libertadores" },
+  { id: "europa-league", nome: "Europa League", liga: "uefa.europa" },
+  { id: "saudita", nome: "Campeonato Saudita", liga: "ksa.1" },
+  { id: "holandes", nome: "Campeonato Holandês", liga: "ned.1" }
 ];
-// ===== PLACAR AO VIVO (fonte pública ESPN, sem chave) =====
-const LIGAS = {
-  "premier-league": "eng.1", "laliga": "esp.1", "bundesliga": "ger.1",
-  "holandes": "ned.1", "brasileirao-a": "bra.1", "brasileirao-b": "bra.2",
-  "champions": "uefa.champions", "europa-league": "uefa.europa",
-  "libertadores": "conmebol.libertadores", "saudita": "ksa.1"
-};
-function normalizar(s) {
-  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
-}
+let JOGOS = [];
+let diaAtual = "hoje", campAtual = "todos";
+
 function dataESPN(deslocamento) {
   const d = new Date(); d.setDate(d.getDate() + deslocamento);
   return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
 }
-async function buscarPlacares() {
+async function buscarJogos() {
   const dias = { ontem: -1, hoje: 0, amanha: 1 };
+  const novos = [];
   for (const [dia, desl] of Object.entries(dias)) {
-    const camps = [...new Set(JOGOS.filter(j => j.dia === dia).map(j => j.camp))];
-    for (const camp of camps) {
-      const liga = LIGAS[camp]; if (!liga) continue;
+    for (const camp of CAMPEONATOS) {
       try {
-        const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${liga}/scoreboard?dates=${dataESPN(desl)}`);
+        const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${camp.liga}/scoreboard?dates=${dataESPN(desl)}`);
         const dados = await r.json();
         (dados.events || []).forEach(ev => {
           const comp = ev.competitions[0];
           const casa = comp.competitors.find(t => t.homeAway === "home") || comp.competitors[0];
           const fora = comp.competitors.find(t => t.homeAway === "away") || comp.competitors[1];
-          const jogo = JOGOS.find(j => j.dia === dia && j.camp === camp &&
-            normalizar(casa.team.displayName).includes(normalizar(j.casa).split(" ").pop()) &&
-            normalizar(fora.team.displayName).includes(normalizar(j.fora).split(" ").pop()));
-          if (!jogo) return;
           const st = ev.status.type;
-          if (st.state === "in" || st.state === "post") {
-            jogo.placar = `${casa.score} x ${fora.score}`;
-            jogo.status = st.state === "in" ? "🔴 " + ev.status.displayClock : "Encerrado";
-          }
+          const inicio = new Date(ev.date);
+          novos.push({
+            dia, camp: camp.id, campNome: camp.nome, inicio,
+            hora: inicio.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" }),
+            casa: casa.team.displayName, casaLogo: casa.team.logo || "",
+            fora: fora.team.displayName, foraLogo: fora.team.logo || "",
+            placar: (st.state === "in" || st.state === "post") ? `${casa.score} x ${fora.score}` : "",
+            status: st.state === "in" ? "🔴 " + ev.status.displayClock : (st.state === "post" ? "Encerrado" : "")
+          });
         });
-      } catch (e) { /* sem internet/fonte fora: mantém horário */ }
+      } catch (e) { /* fonte fora do ar: ignora esse campeonato */ }
     }
   }
+  novos.sort((a, b) => a.inicio - b.inicio);
+  JOGOS = novos;
   desenhar();
 }
-
 // Destaques: últimos 6 jogos encerrados (ontem + hoje), sempre trocando
 function desenharDestaques() {
-  const ordem = { ontem: 0, hoje: 1 };
-  const encerrados = JOGOS
-    .filter(j => (j.dia === "ontem" || j.dia === "hoje") && j.placar && j.status === "Encerrado")
-    .sort((a, b) => ordem[a.dia] - ordem[b.dia]);
-  const ultimos = encerrados.slice(-6).reverse();
-  document.getElementById("carrossel").innerHTML = ultimos.map(j => `
+  const ultimos = JOGOS
+    .filter(j => (j.dia === "ontem" || j.dia === "hoje") && j.status === "Encerrado")
+    .slice(-6).reverse();
+  document.getElementById("carrossel").innerHTML = ultimos.length ? ultimos.map(j => `
     <div class="resultado">
-      <img src="logos-app/${j.casaLogo}.png" alt=""><span class="placar">${j.placar}</span><img src="logos-app/${j.foraLogo}.png" alt="">
+      <img src="${j.casaLogo}" alt=""><span class="placar">${j.placar}</span><img src="${j.foraLogo}" alt="">
       <p>${j.casa} x ${j.fora}</p>
-    </div>`).join("");
+    </div>`).join("") : '<div class="resultado"><p>Sem resultados ainda.</p></div>';
 }
-
-let diaAtual = "hoje", campAtual = "todos";
 function desenhar() {
-  const lista = document.getElementById("lista");
   desenharDestaques();
+  const lista = document.getElementById("lista");
   // Jogo encerrado sai da lista do dia (vai pros Destaques); ao vivo e próximos ficam
   const jogos = JOGOS.filter(j => j.dia === diaAtual && (campAtual === "todos" || j.camp === campAtual) && j.status !== "Encerrado");
   if (!jogos.length) { lista.innerHTML = '<div class="vazio">Nenhum jogo desse campeonato nesse dia.</div>'; return; }
@@ -163,10 +150,9 @@ function desenhar() {
       ${g.map(j => `
         <div class="jogo">
           <span class="hora">${j.placar ? j.placar : j.hora}${j.status ? `<br><small>${j.status}</small>` : ""}</span>
-          <img src="logos-app/${j.casaLogo}.png" alt="">
+          <img src="${j.casaLogo}" alt="">
           <span class="times">${j.casa} x ${j.fora}</span>
-          <img src="logos-app/${j.foraLogo}.png" alt="">
-          ${j.canal ? `<span class="canal">📺 ${j.canal}</span>` : ""}
+          <img src="${j.foraLogo}" alt="">
         </div>`).join("")}
     </div>`).join("");
 }
@@ -178,9 +164,8 @@ document.querySelectorAll(".camp").forEach(c => c.onclick = () => {
   document.querySelectorAll(".camp").forEach(x => x.classList.remove("ativo"));
   c.classList.add("ativo"); campAtual = c.dataset.camp; desenhar();
 });
-desenhar();
-buscarPlacares();
-setInterval(buscarPlacares, 60000); // atualiza o placar a cada 1 minuto
+buscarJogos();
+setInterval(buscarJogos, 60000); // atualiza jogos e placar a cada 1 minuto
 </script>
 </body>
 </html>
